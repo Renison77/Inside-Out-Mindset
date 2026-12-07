@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { BOOKINGS_PAUSED } from '../config';
 
 const Footer = () => {
    const { t } = useTranslation();
@@ -31,7 +32,9 @@ const Footer = () => {
                      <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-6">{t("footer.connect_title")}</h4>
                      <ul className="space-y-3">
                         <li><a href="#booking" className="hover:text-secondary-500 transition-colors">{t("footer.connect_contact")}</a></li>
-                        <li><a href="mailto:contact@insideoutmindset.com" className="hover:text-secondary-500 transition-colors">{t("footer.connect_email")}</a></li>
+                        {!BOOKINGS_PAUSED && (
+                           <li><a href="mailto:contact@insideoutmindset.com" className="hover:text-secondary-500 transition-colors">{t("footer.connect_email")}</a></li>
+                        )}
                      </ul>
                   </div>
                </div>

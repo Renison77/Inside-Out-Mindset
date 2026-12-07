@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTranslation } from 'react-i18next';
 import logo from '../assets/logo.svg';
+import { BOOKINGS_PAUSED } from '../config';
 
 const Navbar = () => {
    const { t } = useTranslation();
@@ -60,12 +61,14 @@ const Navbar = () => {
                      </button>
                   ))}
                   <LanguageSwitcher />
-                  <button
-                     onClick={() => scrollTo('#booking')}
-                     className="ml-4 px-6 py-3 text-[13px] font-bold uppercase tracking-widest bg-primary-900 text-white border border-primary-900 hover:bg-secondary-500 hover:border-secondary-500 transition-all duration-300 rounded-sm"
-                  >
-                     {t("nav.book_mindy")}
-                  </button>
+                  {!BOOKINGS_PAUSED && (
+                     <button
+                        onClick={() => scrollTo('#booking')}
+                        className="ml-4 px-6 py-3 text-[13px] font-bold uppercase tracking-widest bg-primary-900 text-white border border-primary-900 hover:bg-secondary-500 hover:border-secondary-500 transition-all duration-300 rounded-sm"
+                     >
+                        {t("nav.book_mindy")}
+                     </button>
+                  )}
                </div>
 
                {/* Mobile Toggle */}
@@ -103,12 +106,14 @@ const Navbar = () => {
                         </button>
                      ))}
                      <LanguageSwitcher isMobile={true} />
-                     <button
-                        onClick={() => scrollTo('#booking')}
-                        className="mt-6 px-10 py-4 bg-secondary-500 text-white font-bold uppercase tracking-widest hover:bg-white hover:text-primary-900 transition-colors rounded-sm"
-                     >
-                        {t("nav.book_mindy")}
-                     </button>
+                     {!BOOKINGS_PAUSED && (
+                        <button
+                           onClick={() => scrollTo('#booking')}
+                           className="mt-6 px-10 py-4 bg-secondary-500 text-white font-bold uppercase tracking-widest hover:bg-white hover:text-primary-900 transition-colors rounded-sm"
+                        >
+                           {t("nav.book_mindy")}
+                        </button>
+                     )}
                   </div>
                </motion.div>
             )}

@@ -51,7 +51,9 @@
       "label_notes": "Notes / Goals / Preferred Dates *",
       "placeholder_notes": "Tell us about your needs...",
       "btn_sending": "Sending...",
-      "btn_send": "Send Request"
+      "btn_send": "Send Request",
+      "paused_title": "Bookings Are Paused",
+      "paused_message": "We’re taking a planned break and aren’t accepting new bookings or inquiries right now. Thank you for your interest. Please check back soon."
    },
    "media": {
       "kicker": "In Action",
@@ -182,6 +184,7 @@
       "title_part2_to": "to",
       "title_part2_purpose": "Purpose",
       "description": "I have lived the consequences of many poor decisions and now I share the tools that helped rebuild my life so that others can build something better.",
-      "cta": "Bring this to your organization"
+      "cta": "Bring this to your organization",
+      "cta_paused": "Explore the programs"
    }
 }

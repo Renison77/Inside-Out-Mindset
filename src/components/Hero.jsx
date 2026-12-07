@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { useTranslation } from 'react-i18next';
+import { BOOKINGS_PAUSED } from '../config';
 
 const Hero = () => {
    const { t } = useTranslation();
@@ -51,10 +52,10 @@ const Hero = () => {
                      <div className="relative group w-full sm:w-auto">
                         <div className="absolute -inset-0.5 bg-gradient-to-r from-secondary-400 to-secondary-600 rounded-sm blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
                         <button
-                           onClick={() => document.getElementById('booking').scrollIntoView({ behavior: 'smooth' })}
+                           onClick={() => document.getElementById(BOOKINGS_PAUSED ? 'talks' : 'booking').scrollIntoView({ behavior: 'smooth' })}
                            className="relative w-full sm:w-auto px-10 py-4 bg-primary-900 text-white text-sm font-bold uppercase tracking-[0.2em] hover:bg-secondary-500 hover:text-white transition-all duration-300 rounded-sm border border-transparent flex items-center justify-center gap-3"
                         >
-                           {t("hero.cta")}
+                           {t(BOOKINGS_PAUSED ? "hero.cta_paused" : "hero.cta")}
                            <ArrowRight size={16} className="text-secondary-400 group-hover:text-white transition-colors" />
                         </button>
                      </div>

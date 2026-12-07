@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Reveal } from './Reveal';
 import { useTranslation } from 'react-i18next';
+import { BOOKINGS_PAUSED } from '../config';
 
 const Booking = () => {
    const { t } = useTranslation();
@@ -60,6 +61,24 @@ const Booking = () => {
          setStatus('error');
       }
    };
+
+   if (BOOKINGS_PAUSED) {
+      return (
+         <section id="booking" className="py-24 md:py-32 bg-neutral-50 relative border-t border-neutral-200">
+            <div className="max-w-[1000px] mx-auto px-4 md:px-6 relative z-10">
+               <Reveal>
+                  <div className="text-center">
+                     <h2 className="text-xs font-bold text-secondary-600 uppercase tracking-[0.3em] mb-6">{t("booking.kicker")}</h2>
+                     <h3 className="text-4xl md:text-6xl font-sans font-medium text-primary-900 mb-6">{t("booking.paused_title")}</h3>
+                     <p className="text-neutral-500 font-light text-lg max-w-2xl mx-auto">
+                        {t("booking.paused_message")}
+                     </p>
+                  </div>
+               </Reveal>
+            </div>
+         </section>
+      );
+   }
 
    return (
       <section id="booking" className="py-24 md:py-32 bg-neutral-50 relative border-t border-neutral-200">
